@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>겨울 바다 — 세 어류의 이야기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <section class="ocean" id="ocean" aria-label="겨울 바다, 농어 방어 전어의 생태">
+      <!-- SECTION: 원본 디자인의 물고기가 없는 고정 배경 -->
+      <img class="sea" src="assets/sea-background.webp" alt="겨울 바다의 수심별 물결과 해저 풍경">
+
+      <!-- SECTION: 원본 SVG 04에 기록된 어종별 설명. 이동 진행률에 맞춰 등장 -->
+      <div class="fish-caption caption-bass" data-caption="bass">
+        <strong>농어</strong> <span class="scientific">Japanese sea bass</span>
+        <p>산란이 이루어짐</p>
+      </div>
+      <div class="fish-caption caption-yellowtail" data-caption="yellowtail">
+        <strong>방어</strong> <span class="scientific">Seriola quinqueradiata</span>
+        <p>산란 준비 겨울철 지방 축적</p>
+      </div>
+      <div class="fish-caption caption-shad" data-caption="shad">
+        <strong>전어</strong> <span class="scientific">Dotted gizzard shad</span>
+        <p>산란기 전 시기<br>따뜻한 남쪽으로 이동</p>
+      </div>
+
+      <!-- SECTION: 세 물고기. 이동은 바깥 버튼, 배/알 변화는 내부 overlay만 담당 -->
+      <button class="fish fish-bass" data-fish="bass" aria-label="농어 클릭: 알과 말풍선 보기" aria-pressed="false" disabled>
+        <span class="fish-art">
+          <img class="base" src="assets/bass-base.png" alt="농어">
+          <img class="overlay" src="assets/bass-overlay.png" alt="" aria-hidden="true">
+        </span>
+        <span class="speech speech-bass" aria-hidden="true">끙차</span>
+      </button>
+      <button class="fish fish-yellowtail" data-fish="yellowtail" aria-label="방어 클릭: 배 변화와 말풍선 보기" aria-pressed="false" disabled>
+        <span class="fish-art">
+          <img class="base" src="assets/yellowtail-base.png" alt="방어">
+          <img class="overlay" src="assets/yellowtail-overlay.png" alt="" aria-hidden="true">
+          <!-- 방어 생식소: 기존 배와 같은 캔버스 좌표에 배치 -->
+          <img class="organ" style="opacity:0;clip-path:inset(100% 0 0 0);transform:scale(.96)" src="assets/yellowtail-organ.png" alt="" aria-hidden="true">
+        </span>
+        <span class="speech speech-yellowtail" aria-hidden="true">애 낳을 준비해야지</span>
+      </button>
+      <!-- 전어 두 마리는 단일 그룹이므로 동시에 이동하고 동시에 변함 -->
+      <button class="fish fish-shad" data-fish="shad" aria-label="전어 두 마리 클릭: 배 변화와 말풍선 보기" aria-pressed="false" disabled>
+        <span class="fish-art">
+          <img class="base" src="assets/shad-base.png" alt="전어 두 마리">
+          <img class="overlay" src="assets/shad-overlay.png" alt="" aria-hidden="true">
+        </span>
+        <span class="speech speech-shad" aria-hidden="true">으~ 추워 따뜻한 곳으로 가자</span>
+      </button>
+    </section>
+    <p class="hint" id="hint" aria-live="polite">스크롤하면 물고기들이 가운데로 이동합니다</p>
+  </main>
+</body>
+</html>
