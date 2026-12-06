@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: Pretendard-Medium-KSCpc-EUC-H, Pretendard;
+        font-size: 23.66px;
+        font-weight: 500;
+        letter-spacing: -.04em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        fill: #003487;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+
+      .cls-6 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-7 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-3 {
+        font-family: Pretendard-SemiBold-KSCpc-EUC-H, Pretendard;
+        font-size: 39.05px;
+        font-weight: 600;
+        letter-spacing: -.04em;
+      }
+
+      .cls-4 {
+        font-family: Pretendard-Regular-KSCpc-EUC-H, Pretendard;
+        font-size: 16.41px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-5" x="34.52" y="712.48" width="413.13" height="176.18" rx="46.63" ry="46.63"/>
+  <text class="cls-1" transform="translate(61.37 818.24)"><tspan x="0" y="0">남해·제주 해역</tspan></text>
+  <text class="cls-3" transform="translate(111 769.18)"><tspan x="0" y="0">겨울</tspan></text>
+  <text class="cls-4" transform="translate(62.13 851.03) scale(1.02 1)"><tspan class="cls-7" x="0" y="0">비교적 따뜻한 남쪽 바다에 머물며 겨울 어장을 형성한다</tspan><tspan class="cls-6" x="335.09" y="0">.</tspan></text>
+  <path class="cls-2" d="M76.02,775.97v-4.87l-3.88,3.29-2.41-2.82,6.28-5.28v-9.26l-8.02,4.61-1.46,8.11-3.64-.67.9-4.99-4.18,2.4-1.85-3.19,4.21-2.42-4.78-1.75,1.23-3.46,7.74,2.75,7.97-4.61-7.97-4.57-7.72,2.76-1.25-3.47,4.78-1.74-4.2-2.46,1.85-3.19,4.21,2.46-.91-4.99,3.64-.67,1.46,8.11,8.01,4.61v-9.28l-6.28-5.27,2.4-2.82,3.88,3.28v-4.92h3.7v4.92l3.84-3.28,2.41,2.82-6.24,5.27v9.27l7.97-4.61,1.46-8.11,3.64.66-.9,5,4.21-2.42,1.85,3.23-4.22,2.38,4.79,1.74-1.24,3.47-7.73-2.76-8.01,4.58,7.97,4.61,7.73-2.75,1.23,3.46-4.79,1.75,4.24,2.42-1.85,3.19-4.24-2.42.91,5-3.65.67-1.46-8.11-7.96-4.62v9.27l6.23,5.28-2.4,2.81-3.84-3.28v4.85h-3.66V775.97Z"/>
+</svg>

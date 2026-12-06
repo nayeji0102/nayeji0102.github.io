@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-2 {
+        font-family: Pretendard-Medium-KSCpc-EUC-H, Pretendard;
+        font-size: 33.45px;
+        font-weight: 500;
+        letter-spacing: -.04em;
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5 {
+        fill: #fff;
+      }
+
+      .cls-6 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-4 {
+        font-family: Pretendard-SemiBold-KSCpc-EUC-H, Pretendard;
+        font-size: 55.22px;
+        font-weight: 600;
+        letter-spacing: -.04em;
+      }
+
+      .cls-5 {
+        font-family: Pretendard-Regular-KSCpc-EUC-H, Pretendard;
+        font-size: 26px;
+      }
+
+      .cls-7 {
+        fill: #2da97a;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-7" x="408.72" y="332.11" width="584.17" height="249.12" rx="46.63" ry="46.63"/>
+  <path class="cls-3" d="M469.76,419.08v-23.97h-1.01q-4.92,0-9.32-1.88t-7.81-5.34-5.16-7.98-1.77-9.45v-6.13h6.06q4.77,0,9.19,1.87,4.43,1.88,7.89,5.35,2.49,2.54,4.11,5.64,1.62,3.09,2.36,6.57.51-.79,1.14-1.53.63-.73,1.31-1.47,3.46-3.46,7.88-5.34,4.43-1.88,9.27-1.88h6.06v6.13q0,4.92-1.86,9.46-1.86,4.53-5.25,7.97-3.46,3.47-7.85,5.31-4.38,1.84-9.19,1.84h-.92v14.85h-5.13V419.08ZM469.82,389.92q0-4.35-1.49-8.15-1.49-3.79-4.17-6.54-2.67-2.74-6.39-4.27-3.72-1.53-7.96-1.51,0,4.46,1.4,8.27,1.4,3.81,4.07,6.58,3.02,3.17,6.64,4.4,3.61,1.24,7.9,1.24v-.02ZM474.89,399.13q4.29,0,8.01-1.46,3.72-1.45,6.4-4.2,2.67-2.74,4.1-6.56,1.44-3.81,1.44-8.27-4.29,0-8.03,1.53-3.74,1.53-6.4,4.24-3.07,3.17-4.29,6.8Q474.91,394.84,474.89,399.13Z"/>
+  <text class="cls-2" transform="translate(446.69 481.66)"><tspan x="0" y="0">동해 중·남부</tspan></text>
+  <text class="cls-4" transform="translate(516.86 412.28)"><tspan x="0" y="0">봄</tspan></text>
+  <text class="cls-5" transform="translate(447.76 530.66) scale(1.02 1)"><tspan class="cls-1" x="0" y="0">5월 무렵부터 북쪽 해역으로 이동하기 시작한다</tspan><tspan class="cls-6" x="448.81" y="0">.</tspan></text>
+</svg>

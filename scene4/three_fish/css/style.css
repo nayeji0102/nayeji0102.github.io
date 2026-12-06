@@ -1,0 +1,44 @@
+/* 공통: 기존 고정 화면 비율 및 물고기 좌표 보존 */
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#142849;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif}
+.stage{height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}
+.ocean{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#2b6998;isolation:isolate}
+.sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.012);user-select:none;pointer-events:none}
+.scene-title{position:absolute;left:3.1%;top:4%;margin:0;color:#163d77;font-size:clamp(12px,2.65vw,35px);font-weight:750;letter-spacing:-.055em;z-index:2}
+/* 원본 SVG 설명을 어종별로 고정 위치에 배치. 이동 중 점차 드러남 */
+.fish-caption{position:absolute;z-index:3;opacity:0;transform:translateY(12px);pointer-events:none;line-height:1.3;letter-spacing:-.045em;text-shadow:0 1px 2px rgba(0,0,0,.06)}
+.fish-caption strong{font-size:clamp(12px,2.2vw,29px);font-weight:700}
+.fish-caption .scientific{font-size:clamp(6px,1vw,13px);font-weight:400;letter-spacing:0}
+.fish-caption p{font-size:clamp(8px,1.55vw,20px);margin:.3em 0 0;line-height:1.28}
+.caption-bass{left:68%;top:18%;color:#163d77;width:30%}
+.caption-yellowtail{left:5%;top:52%;color:#f1f8ff;width:36%}
+.caption-shad{left:8%;top:81%;color:#f0f8ff;width:32%}
+/* 물고기 버튼: 이전 버전의 좌표 및 크기를 그대로 사용 */
+.fish{position:absolute;left:50%;z-index:4;border:0;padding:0;margin:0;background:transparent;cursor:pointer;appearance:none;touch-action:manipulation;will-change:transform;transform:translate3d(120vw,0,0)}
+.fish:disabled{cursor:default}.fish:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fish-art{position:relative;display:block;width:100%;height:100%;transition:filter .2s ease}
+.fish:not(:disabled):hover .fish-art{filter:drop-shadow(0 0 8px rgba(220,245,255,.6))}
+.fish img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.fish-bass{width:31.98%;aspect-ratio:655/290;top:7%}
+.fish-yellowtail{width:42.5%;aspect-ratio:870/380;top:34%}
+.fish-shad{width:42.5%;aspect-ratio:870/275;top:70%}
+/* 배와 알 레이어: 원래 이미지와 동일 좌표, 크기 유지 */
+.overlay{opacity:0;clip-path:inset(65% 0 35% 0);transform:scaleY(.92);transform-origin:50% 45%;will-change:clip-path,opacity,transform}
+/* 원본 SVG 10의 대사: 물고기 클릭 후에만 등장 */
+.speech{position:absolute;z-index:5;display:block;max-width:75%;width:max-content;background:#061f3e;color:#fff;border-radius:5px;padding:clamp(5px,.85vw,11px) clamp(8px,1.3vw,17px);font-size:clamp(7px,1.15vw,15px);font-weight:650;line-height:1.3;white-space:nowrap;box-shadow:0 3px 9px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(9px) scale(.96);pointer-events:none}
+.speech::after{content:'';position:absolute;right:13%;bottom:-10px;border-top:11px solid #061f3e;border-left:11px solid transparent}
+.speech-bass{right:68%;top:-4%}
+.speech-yellowtail{right:70%;top:1%}
+.speech-shad{right:60%;top:-16%}
+.hint{color:#d6e9f9;font-size:clamp(11px,1.4vw,14px);text-align:center;margin:12px 10px 0;letter-spacing:-.02em;min-height:20px}
+@media(max-width:600px){.ocean{width:100vw}.hint{margin-top:16px}.speech{border-radius:3px}.speech::after{bottom:-6px;border-top-width:7px;border-left-width:7px}}
+@media(prefers-reduced-motion:reduce){.fish-art{transition:none}}
+
+/* 이전 계절 바다와 같은 16:9 화면, 좌우 흰 틈 방지 */
+html,body{background:#081c3b} .stage{width:100vw;height:100dvh} .ocean{flex:none;max-width:none} .sea{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.fish{backface-visibility:hidden;transform-style:preserve-3d}
+
+.stage{position:relative}.ocean{width:100%;height:100%;aspect-ratio:16/9}.hint{position:absolute;bottom:1%;z-index:10;margin:0;pointer-events:none}
+
+.organ{opacity:0;clip-path:inset(100% 0 0 0);transform:scale(.96);transform-origin:center}

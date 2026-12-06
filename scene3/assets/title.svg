@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        font-family: Pretendard-Light-KSCpc-EUC-H, Pretendard;
+        font-size: 36.84px;
+        font-weight: 300;
+      }
+
+      .cls-2 {
+        fill: #f2f6fe;
+        font-family: Pretendard-ExtraBold-KSCpc-EUC-H, Pretendard;
+        font-size: 93.21px;
+        font-weight: 700;
+        letter-spacing: -.05em;
+      }
+
+      .cls-3 {
+        letter-spacing: -.05em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.05em;
+      }
+    </style>
+  </defs>
+  <text class="cls-2" transform="translate(213.56 365.45)"><tspan x="0" y="0">방어의</tspan><tspan x="0" y="99.81">계절 이동</tspan></text>
+  <text class="cls-1" transform="translate(217.84 550.41)"><tspan class="cls-4"><tspan x="0" y="0">수온을 따라 계절마다</tspan></tspan><tspan class="cls-4" x="0" y="44.2">서식지를 옮긴다</tspan><tspan class="cls-3" x="216.96" y="44.2">.</tspan></text>
+</svg>
