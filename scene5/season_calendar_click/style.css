@@ -1,2 +1,7 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:white}body{display:grid;place-items:center;font-family:Arial,'Malgun Gothic',sans-serif}.stage{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;overflow:hidden;background:white}.stage svg{display:block;width:100%;height:100%}.fish{cursor:pointer;outline:none}.fish image{transition:transform .4s;transform-box:fill-box;transform-origin:center}.fish:hover image,.fish:focus-visible image{transform:scale(1.045)}.row{transition:opacity .45s}.wave{animation:swell 5s ease-in-out infinite alternate;transform-origin:center bottom}.wave2{animation:swell 7s ease-in-out infinite alternate-reverse;transform-origin:center bottom}@keyframes swell{from{transform:translateY(0)}to{transform:translateY(-28px) scaleY(1.12)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#story-bridge{font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .65s,transform .65s;pointer-events:none}#story-bridge.visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){#story-bridge{transition:none;transform:none}}
+
+#graph-hint{font-family:Pretendard,'Malgun Gothic',sans-serif;font-weight:400;pointer-events:none;transition:opacity .3s}#graph-hint.hidden{opacity:0}

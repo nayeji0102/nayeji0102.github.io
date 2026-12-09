@@ -10,6 +10,8 @@ const fishes=[...document.querySelectorAll('.fish')];
 const hint=document.querySelector('#hint');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const viewed=new Set();
+function markViewed(fish){viewed.add(fish.dataset.fish);if(parent!==window&&viewed.size===fishes.length)parent.postMessage({type:"fishGate",open:true},"*");}
 let progress=0;
 let displayedProgress=0;
 let frameRunning=false;
@@ -33,6 +35,7 @@ const entryConfig={yellowtail:[0,.55],bass:[.16,.71],shad:[.32,.87]};
 const smoothStep=(v)=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 
 function draw(){
+ document.querySelector("#story-bridge").classList.toggle("visible",displayedProgress>=.94);
  const w=ocean.clientWidth;
  fishes.forEach(fish=>{
   const fw=fish.offsetWidth;
@@ -78,7 +81,7 @@ fishes.forEach(fish=>fish.addEventListener('click',()=>{
   if(active){
    gsap.fromTo(layer,{opacity:0,clipPath:'inset(65% 0 35% 0)',scaleY:.92},{opacity:1,clipPath:'inset(0% 0 0% 0)',scaleY:1,duration:1.05,ease:'power2.out'});
    if(organ)gsap.fromTo(organ,{opacity:0,clipPath:'inset(100% 0 0 0)',scale:.96},{opacity:.72,clipPath:'inset(0% 0 0 0)',scale:1,duration:.95,delay:.28,ease:'power2.out'});
-   gsap.fromTo(speech,{autoAlpha:0,y:9,scale:.96},{autoAlpha:1,y:0,scale:1,duration:.55,delay:.55,ease:'power2.out'});
+   gsap.fromTo(speech,{autoAlpha:0,y:9,scale:.96},{autoAlpha:1,y:0,scale:1,duration:.55,delay:.55,ease:'power2.out',onComplete:()=>markViewed(fish)});
   }else{
    gsap.to(layer,{opacity:0,clipPath:'inset(65% 0 35% 0)',scaleY:.92,duration:.65,ease:'power2.inOut'});
    if(organ)gsap.to(organ,{opacity:0,clipPath:'inset(100% 0 0 0)',scale:.96,duration:.55,ease:'power2.inOut'});
@@ -92,10 +95,11 @@ fishes.forEach(fish=>fish.addEventListener('click',()=>{
   speech.style.visibility=active?'visible':'hidden';
   speech.style.opacity=active?'1':'0';
   speech.style.transform=active?'translateY(0) scale(1)':'translateY(9px) scale(.96)';
+  if(active)markViewed(fish);
  }
  speech.setAttribute('aria-hidden',String(!active));
 }));
 draw();
 
-window.storySet=p=>{if(p===0){fishes.forEach(fish=>{fish.classList.remove('is-changed');fish.setAttribute('aria-pressed','false');const layer=fish.querySelector('.overlay'),organ=fish.querySelector('.organ'),speech=fish.querySelector('.speech');if(window.gsap)gsap.killTweensOf([layer,organ,speech].filter(Boolean));[layer,organ,speech].filter(Boolean).forEach(el=>el.removeAttribute('style'));speech.setAttribute('aria-hidden','true');});}progress=p;scheduleDraw()};
+window.storySet=p=>{if(p===0){viewed.clear();if(parent!==window)parent.postMessage({type:"fishGate",open:false},"*");fishes.forEach(fish=>{fish.classList.remove('is-changed');fish.setAttribute('aria-pressed','false');const layer=fish.querySelector('.overlay'),organ=fish.querySelector('.organ'),speech=fish.querySelector('.speech');if(window.gsap)gsap.killTweensOf([layer,organ,speech].filter(Boolean));[layer,organ,speech].filter(Boolean).forEach(el=>el.removeAttribute('style'));speech.setAttribute('aria-hidden','true');});}progress=p;scheduleDraw()};
 if(parent!==window){addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='state')return;window.storyExit=e.data.exit||0;window.storySet?.(e.data.p);});let previous='';setInterval(()=>{let limit=1;let msg=JSON.stringify({type:'limit',limit});if(msg!==previous){previous=msg;parent.postMessage(JSON.parse(msg),'*')}},80);}

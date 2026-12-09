@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 /* 공통: 기존 고정 화면 비율 및 물고기 좌표 보존 */
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
@@ -42,3 +43,10 @@ html,body{background:#081c3b} .stage{width:100vw;height:100dvh} .ocean{flex:none
 .stage{position:relative}.ocean{width:100%;height:100%;aspect-ratio:16/9}.hint{position:absolute;bottom:1%;z-index:10;margin:0;pointer-events:none}
 
 .organ{opacity:0;clip-path:inset(100% 0 0 0);transform:scale(.96);transform-origin:center}
+
+.story-bridge{position:absolute;left:5%;right:auto;top:23%;bottom:auto;width:27%;margin:0;text-align:left;color:#f1f8ff;word-break:keep-all;font:500 clamp(8px,1.25vw,24px)/1.38 Pretendard,'Malgun Gothic',sans-serif;z-index:9;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .65s,transform .65s;text-shadow:none}.story-bridge.visible{opacity:1;transform:none}.hint{bottom:2%;max-width:90%}.caption-bass{width:27%}.caption-shad{top:76%}@media(prefers-reduced-motion:reduce){.story-bridge{transition:none;transform:none}}
+
+.story-bridge .story-translation{display:block;margin-top:.55em;font-size:.68em;font-weight:400;line-height:1.32;word-break:normal;overflow-wrap:normal;color:#f1f8ff}
+
+/* 문장 단위 줄바꿈: 한글·영문 각각 두 줄 */
+.story-bridge{top:18%;width:36%;font-size:clamp(8px,1.25vw,25px);white-space:nowrap;letter-spacing:-.025em}.story-bridge .story-translation{font-size:.60em;white-space:nowrap;letter-spacing:-.025em}

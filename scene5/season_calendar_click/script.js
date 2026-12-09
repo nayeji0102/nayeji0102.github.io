@@ -7,6 +7,21 @@ rows.forEach((r,i)=>{const g=el('g',{class:'row'},chart);groups.push(g);el('rect
 const outer=el('rect',{x,y,width:0,height:h,rx:0,fill:colors[0]},g);const inner=el('rect',{x:x+colors[2],y,width:0,height:h,rx:0,fill:colors[1]},g);clips.push({outer,inner,w,h,i,offset:colors[2],iw:colors[3]})})});
 function updateSelection(){groups.forEach((g,i)=>{g.style.opacity=selected<0||selected===i?1:.24;g.querySelector('.fish').setAttribute('aria-pressed',String(selected===i))})}
 function draw(){clips.forEach(({outer,inner,w,h,i,offset,iw})=>{const width=w*ease(p[i]);const innerWidth=Math.max(0,Math.min(iw,width-offset));for(const [rect,v] of [[outer,width],[inner,innerWidth]]){rect.setAttribute('width',v);rect.setAttribute('rx',Math.min(h/2,v/2));rect.setAttribute('ry',h/2);rect.style.opacity=v>0?1:0;}})}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(t){let dt=Math.min(50,t-(last||t));last=t;for(let i=0;i<3;i++){p[i]+=(target[i]-p[i])*(reduced?1:1-Math.exp(-dt/190));if(Math.abs(target[i]-p[i])<.0001)p[i]=target[i]}draw();requestAnimationFrame(tick)}requestAnimationFrame(tick);function move(d){if(selected>=0)target[selected]=clamp(target[selected]+d)}function route(d){if(!d)return;if(selected>=0){const before=target[selected];const after=clamp(before+d/1800);target[selected]=after;if(after!==before)return;}if(parent!==window)parent.postMessage({type:'input',delta:d},'*');}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(t){let dt=Math.min(50,t-(last||t));last=t;for(let i=0;i<3;i++){p[i]+=(target[i]-p[i])*(reduced?1:1-Math.exp(-dt/190));if(Math.abs(target[i]-p[i])<.0001)p[i]=target[i]}draw();checkCompletion(t);requestAnimationFrame(tick)}requestAnimationFrame(tick);function move(d){if(selected>=0)target[selected]=clamp(target[selected]+d)}function route(d){if(!d)return;if(unlocked){if(parent!==window)parent.postMessage({type:'input',delta:d},'*');return;}if(selected>=0){if(completed[selected])return;const before=target[selected];const after=clamp(before+d/1800);target[selected]=after;if(after!==before)return;}if(parent!==window)parent.postMessage({type:'input',delta:d},'*');}
 window.addEventListener('wheel',e=>{e.preventDefault();route(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))},{passive:false});let y;window.addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true});window.addEventListener('touchmove',e=>{e.preventDefault();let n=e.touches[0].clientY;if(y!=null)route(y-n);y=n},{passive:false});window.addEventListener('touchend',()=>y=null);window.addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();route(180)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();route(-180)}});draw();
-let previousProgress=0;addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='state')return;const progress=e.data.p;if(progress===0&&previousProgress>0){selected=-1;target.fill(0);p.fill(0);updateSelection();draw();}previousProgress=progress;});
+// Require 85% visible fill per graph; finish the remaining fill automatically.
+const completionThreshold=.85;
+const bridge=document.querySelector('#story-bridge');
+let completed=[false,false,false], revealAt=null, unlocked=false, previousProgress=0;
+function setLimit(limit){if(parent!==window)parent.postMessage({type:'limit',limit},'*')}
+function checkCompletion(t){
+  for(let i=0;i<3;i++)if(!completed[i]&&ease(p[i])>=completionThreshold){completed[i]=true;target[i]=1;}
+  if(completed.every(Boolean)&&revealAt===null){
+    target.fill(1);selected=-1;updateSelection();
+    document.querySelector('#graph-hint').classList.add('hidden');bridge.classList.add('visible');bridge.setAttribute('aria-hidden','false');revealAt=t;
+  }
+  if(revealAt!==null&&!unlocked&&t-revealAt>=450){unlocked=true;setLimit(1);}
+}
+function resetGraph(){selected=-1;target.fill(0);p.fill(0);completed.fill(false);revealAt=null;unlocked=false;updateSelection();draw();document.querySelector('#graph-hint').classList.remove('hidden');bridge.classList.remove('visible');bridge.setAttribute('aria-hidden','true');setLimit(.2);}
+addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='state')return;const progress=e.data.p;if(progress===0&&previousProgress>0)resetGraph();previousProgress=progress;});
+setLimit(.2);
